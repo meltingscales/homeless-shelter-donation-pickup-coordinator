@@ -32,6 +32,14 @@ pytest --cov=app --cov-report=html
 - `test_donations.py` - Donation endpoint tests
 - `test_shelters.py` - Shelter endpoint tests
 
+### Legacy items search (JavaScript)
+
+The archived Django item-list search helper has its own Node test:
+
+```bash
+node --test tests/js/
+```
+
 ## Fixtures
 
 - `client` - FastAPI test client with database override

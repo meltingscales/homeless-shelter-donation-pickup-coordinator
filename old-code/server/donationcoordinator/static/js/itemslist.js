@@ -64,7 +64,8 @@ $(document).on('keyup', function(e) {
 $('#items-search input').on('keyup', function(e) {
     var val = $(this).val();
 
-    val = val.replace(' ','_');
+    // Match item classes without regard to the case the user typed.
+    val = ItemsSearch.normalizeQuery(val);
 
     if(val == "")
     {
@@ -78,12 +79,9 @@ $('#items-search input').on('keyup', function(e) {
         $(elt).addClass('hidden');
     });
 
-    var s = 'li[class*='+val+']';
-
-    print("Selector: ");
-    print(s);
-
-    $(s).each(function (i, elt) {
+    $('form li').filter(function () {
+        return ItemsSearch.matches($(this).attr('class'), val);
+    }).each(function (i, elt) {
         print("match:");
         print(this);
 
